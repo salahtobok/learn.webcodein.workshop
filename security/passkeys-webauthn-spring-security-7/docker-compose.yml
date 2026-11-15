@@ -1,0 +1,13 @@
+services:
+  passkey-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: webcodein-passkeys-service
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - WEBCODEIN_PASSKEY_RP_ID=learn.webcodein.com
+      - WEBCODEIN_PASSKEY_ORIGIN=https://learn.webcodein.com
+    restart: unless-stopped

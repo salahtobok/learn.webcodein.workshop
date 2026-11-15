@@ -97,3 +97,4 @@ This repository contains the companion code projects for all articles published 
 | networking | `networking/ebpf-xdp-ddos-packet-filtering-kernel-architecture` |
 | networking | `networking/java-25-httpclient-virtual-threads-networking` |
 | security | `security/tls-1-3-handshake-cryptography-0rtt-security` |
+| security | `security/passkeys-webauthn-spring-security-7` |

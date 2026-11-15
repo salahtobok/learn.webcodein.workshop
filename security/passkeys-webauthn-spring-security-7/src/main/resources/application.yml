@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: passkeys-webauthn-spring-security-7
+
+webcodein:
+  passkey:
+    rp-id: "learn.webcodein.com"
+    rp-name: "WebCodein Security Portal"
+    origin: "https://learn.webcodein.com"
+    challenge-timeout-seconds: 120
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
