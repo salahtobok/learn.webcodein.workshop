@@ -113,8 +113,10 @@ class TransactionalOutboxIntegrationTest {
                 .pollInterval(Duration.ofMillis(200))
                 .untilAsserted(() -> {
                     List<OutboxEvent> events = outboxEventRepository.findAll();
-                    assertThat(events).isNotEmpty();
-                    assertThat(events.getFirst().isProcessed()).isTrue();
+                    assertThat(events).anySatisfy(event -> {
+                        assertThat(event.getAggregateId()).isEqualTo(createdOrder.getId().toString());
+                        assertThat(event.isProcessed()).isTrue();
+                    });
                 });
 
         // Wait for Kafka Consumer to receive the message from Kafka broker
@@ -122,11 +124,12 @@ class TransactionalOutboxIntegrationTest {
                 .pollInterval(Duration.ofMillis(200))
                 .untilAsserted(() -> {
                     List<String> payloads = orderEventConsumer.getReceivedPayloads();
-                    assertThat(payloads).isNotEmpty();
-                    assertThat(payloads.getFirst())
-                            .contains(createdOrder.getId().toString())
-                            .contains("PROD-SERVER-BLADE")
-                            .contains("cust-9912");
+                    assertThat(payloads).anySatisfy(payload ->
+                            assertThat(payload)
+                                    .contains(createdOrder.getId().toString())
+                                    .contains("PROD-SERVER-BLADE")
+                                    .contains("cust-9912")
+                    );
                 });
     }
 }
